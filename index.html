@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aathal Gym 🏋️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HOME PAGE -->
+  <section id="home" class="page">
+    <h1 class="glow">Aathal Gym 🏋️</h1>
+    <p class="tagline">Let’s get fit & have fun! 💪🔥</p>
+    <div class="nav-buttons">
+      <button onclick="showPage('challenges')">Workout Challenges</button>
+      <button onclick="showPage('leaderboard')">Leaderboard</button>
+      <button onclick="showPage('bmi')">BMI Calculator</button>
+      <button onclick="showPage('fun')">Fun Tips</button>
+      <button onclick="showPage('gallery')">Gallery</button>
+      <button onclick="showPage('join')">Join Us</button>
+    </div>
+  </section>
+
+  <!-- WORKOUT CHALLENGES -->
+  <section id="challenges" class="page">
+    <h2>🔥 Workout Challenge 🔥</h2>
+    <p>Click the hand grip as fast as you can for 3 minutes!</p>
+    <div class="hand-container">
+      <div id="hand" onclick="increaseScore()"></div>
+    </div>
+    <p id="timer">03:00</p>
+    <p id="challengeScore">Score: 0</p>
+    <button id="startBtn" onclick="startChallenge()">Start Challenge</button>
+    <button onclick="showPage('home')">⬅ Back Home</button>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="leaderboard" class="page">
+    <h2>🏆 Leaderboard 🏆</h2>
+    <table id="leaderboardTable">
+      <thead >
+        <tr>
+          <th>Name</th>
+          <th>Points</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button onclick="showPage('home')">⬅ Back Home</button>
+  </section>
+
+  <!-- BMI CALCULATOR -->
+  <section id="bmi" class="page">
+    <h2>⚖️ BMI Calculator</h2>
+    <input type="number" id="height" placeholder="Height (m)">
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <button onclick="calculateBMI()">Calculate BMI</button>
+    <p id="bmiResult"></p>
+    <button onclick="showPage('home')">⬅ Back Home</button>
+  </section>
+
+  <!-- FUN TIPS -->
+  <section id="fun" class="page">
+    <h2>😂 Fun Fitness Tips</h2>
+    <p id="funTip"></p>
+    <button onclick="nextTip()">Next Tip</button>
+    <button onclick="playSound('tip')">🔊 Play Sound</button>
+    <button onclick="showPage('home')">⬅ Back Home</button>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="page">
+    <h2>📸 Workout Gallery</h2>
+    <div class="gallery-grid">
+      <img src="images/gallery1.jpg" alt="Workout 1">
+      <img src="images/gallery2.jpg" alt="Workout 2">
+      <img src="images/gallery3.jpg" alt="Workout 3">
+    </div>
+    <button onclick="showPage('home')">⬅ Back Home</button>
+  </section>
+
+  <!-- JOIN FORM -->
+  <section id="join" class="page">
+    <h2>🎉 Join Aathal Gym</h2>
+    <input type="text" id="studentName" placeholder="Your Name">
+    <input type="text" id="nickname" placeholder="Nickname">
+    <input type="text" id="exercise" placeholder="Favorite Exercise">
+    <button onclick="joinGym()">Join Now</button>
+    <p id="joinMsg"></p>
+    <button onclick="showPage('home')">⬅ Back Home</button>
+  </section>
+
+  <!-- CERTIFICATE -->
+  <canvas id="certificateCanvas" width="800" height="600" style="display:none;"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
